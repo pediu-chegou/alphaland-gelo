@@ -61,10 +61,10 @@ body.test .test-badge{display:block}
 .hero{padding-top:16px}
 .cover{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
   border:1px solid var(--line2);background:#04334f}
-.cover img{display:block;width:100%;height:clamp(210px,38vw,400px);object-fit:cover;object-position:center 34%}
+.cover img{display:block;width:100%;height:clamp(230px,40vw,420px);object-fit:cover;object-position:center 36%}
 .cover::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;
   background:linear-gradient(180deg,transparent,rgba(2,24,43,.88));pointer-events:none}
-.cover-tag{position:absolute;left:14px;bottom:13px;z-index:2;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.cover-tag{position:absolute;left:14px;top:12px;z-index:2;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 28px)}
 .cover-tag span{display:inline-flex;align-items:center;gap:6px;background:rgba(2,24,43,.78);backdrop-filter:blur(6px);
   border:1px solid rgba(95,212,247,.45);color:#eaf7ff;font-weight:800;font-size:.76rem;
   padding:7px 11px;border-radius:999px;letter-spacing:.02em}
@@ -94,7 +94,7 @@ a.chip:hover{border-color:var(--brand)}
 @media(max-width:640px){
   .hero{padding-top:12px}
   .cover{border-radius:19px}
-  .cover img{height:196px;object-position:center 30%}
+  .cover img{height:212px;object-position:center 32%}
   .cover-tag span{font-size:.68rem;padding:6px 9px}
   .hero-text{padding-top:15px}
   .hero-text p{font-size:.97rem}
@@ -149,8 +149,8 @@ h2{font-size:1.52rem;margin:18px 0 4px;font-weight:900;letter-spacing:.002em}
   display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .top-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--fc,var(--brand));z-index:3}
 .top-card.in-cart{border-color:var(--brand)}
-.top-card .photo{position:relative;aspect-ratio:4/3.1;background:#04334f;overflow:hidden}
-.top-card .photo img{width:100%;height:100%;object-fit:cover;object-position:center 26%;display:block;
+.top-card .photo{position:relative;aspect-ratio:4/4.15;background:#04334f;overflow:hidden}
+.top-card .photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;
   transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .top-card:hover .photo img{transform:scale(1.05)}
 .rank{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;
@@ -226,8 +226,8 @@ h2{font-size:1.52rem;margin:18px 0 4px;font-weight:900;letter-spacing:.002em}
   display:flex;flex-direction:column;transition:border-color .2s}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--fc,var(--brand));z-index:3}
 .card.in-cart{border-color:var(--brand);box-shadow:0 0 0 1.5px var(--brand),var(--shadow)}
-.card .photo{position:relative;aspect-ratio:4/3.15;background:#04334f;overflow:hidden}
-.card .photo img{width:100%;height:100%;object-fit:cover;object-position:center 26%;display:block;
+.card .photo{position:relative;aspect-ratio:4/4.3;background:#04334f;overflow:hidden}
+.card .photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;
   transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .card:hover .photo img{transform:scale(1.05)}
 .card .seal{position:absolute;top:11px;left:11px;background:rgba(2,24,43,.88);color:var(--ice);font-weight:900;
@@ -285,6 +285,159 @@ h2{font-size:1.52rem;margin:18px 0 4px;font-weight:900;letter-spacing:.002em}
   .top-card .body{padding:11px}.top-card h3{font-size:.92rem}
   .add-btn{padding:0 13px;font-size:.84rem}
 }
+
+/* ---------- loja / status / info (realismo) ---------- */
+.store-card{position:relative;z-index:3;margin:-34px 12px 0;background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1.5px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 14px}
+.store-head{display:flex;gap:13px;align-items:center}
+.store-ava{width:58px;height:58px;border-radius:17px;flex:none;display:grid;place-items:center;margin-top:-40px;
+  background:linear-gradient(150deg,#38c8f2,#04567f);border:3px solid var(--surface2);
+  box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.store-ava svg{width:37px;height:37px}
+.store-head h2{margin:0;font-family:"Archivo Black","Archivo",sans-serif;font-size:1.28rem;letter-spacing:.01em}
+.store-head h2 span{color:var(--ice)}
+.store-cat{color:var(--muted);font-size:.83rem;font-weight:700;margin-top:2px}
+.status{margin-left:auto;flex:none;text-align:right}
+.status .st{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.82rem;color:#7ee2a8;
+  background:color-mix(in srgb,var(--green) 16%,var(--surface));border:1.5px solid color-mix(in srgb,var(--green) 55%,var(--line));
+  padding:7px 12px;border-radius:999px}
+.status .st i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+.status .st.closed{color:#ffd34d;border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.status .st.closed i{background:var(--accent);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.status small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;margin-top:5px}
+.info-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;
+  border-top:1.5px solid var(--line);padding-top:13px}
+.info-strip>div{text-align:center;min-width:0}
+.info-strip svg{width:19px;height:19px;color:var(--ice);margin-bottom:3px}
+.info-strip b{display:block;font-size:.88rem;line-height:1.2;white-space:nowrap}
+.info-strip span{color:var(--muted);font-size:.7rem;font-weight:700;display:block;margin-top:1px;line-height:1.25}
+@media(max-width:560px){
+  .store-card{margin:-30px 2px 0;padding:14px 13px 12px}
+  .store-ava{width:50px;height:50px;margin-top:-36px}.store-ava svg{width:32px;height:32px}
+  .store-head h2{font-size:1.08rem}.store-cat{font-size:.74rem}
+  .store-head{flex-wrap:wrap}
+  .status{order:3;flex:1 1 100%;margin-left:0;text-align:left;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .status .st{font-size:.74rem;padding:6px 10px;white-space:nowrap}
+  .status small{font-size:.7rem;margin-top:0}
+  .info-strip{gap:4px}.info-strip b{font-size:.76rem}.info-strip span{font-size:.62rem}
+}
+.promo-ticket{display:flex;align-items:center;gap:13px;margin-top:14px;border-radius:16px;padding:14px 16px;
+  background:linear-gradient(100deg,#8a5a00,var(--accent) 45%,#ffc61a);color:var(--accent-ink);
+  box-shadow:0 12px 26px rgba(255,183,3,.22);position:relative;overflow:hidden}
+.promo-ticket::before,.promo-ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);top:50%;transform:translateY(-50%)}
+.promo-ticket::before{left:-11px}.promo-ticket::after{right:-11px}
+.promo-ticket .off{font-family:"Archivo Black","Archivo",sans-serif;font-size:1.5rem;line-height:1;flex:none;text-align:center}
+.promo-ticket .off small{display:block;font-family:"Archivo",sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.06em;margin-top:3px}
+.promo-ticket p{margin:0;font-size:.9rem;line-height:1.42;font-weight:700}
+.promo-ticket p b{font-weight:900}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.units{grid-template-columns:1fr}}
+.unit{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}
+.unit h3{margin:0 0 4px;font-size:1.08rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.unit h3 svg{width:20px;height:20px;color:var(--accent)}
+.unit p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.unit .uh{margin-top:11px;display:grid;gap:5px;font-size:.86rem;font-weight:700}
+.unit .uh span{color:var(--muted);font-weight:600}
+.pay-row{display:flex;gap:8px;flex-wrap:wrap}
+.pay-row span{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:999px;padding:9px 14px;font-weight:800;font-size:.85rem}
+.pay-row svg{width:17px;height:17px;color:var(--ice)}
+.faq{display:grid;gap:9px}
+.faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:800;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--ice);font-weight:900;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 15px;color:var(--muted);line-height:1.58;font-size:.93rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:14px;
+  cursor:pointer;background:var(--surface);font-weight:800;font-size:.94rem}
+.seg label.on{border-color:var(--brand);background:var(--ice-soft)}
+.seg input{width:20px;height:20px;accent-color:var(--brand);margin:0;flex:none}
+.seg small{display:block;color:var(--muted);font-weight:600;font-size:.78rem;margin-top:1px}
+.min-progress{height:5px;border-radius:99px;background:var(--surface3);margin-top:6px;overflow:hidden;display:none}
+.min-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffd34d);border-radius:99px;transition:width .4s}
+.sheet-wrap{position:fixed;inset:0;z-index:80;display:none}
+.sheet-wrap.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(1,10,18,.72);backdrop-filter:blur(3px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86dvh;overflow:auto;background:var(--surface);
+  border-top:2px solid var(--line2);border-radius:24px 24px 0 0;padding:10px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetUp .32s cubic-bezier(.22,1,.36,1);box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:720px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:min(560px,94vw);border-radius:24px;bottom:22px;border:2px solid var(--line2)}
+  @keyframes sheetUp{from{transform:translate(-50%,46px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}}
+.sheet .grab{width:46px;height:5px;border-radius:99px;background:var(--line2);margin:4px auto 14px}
+.sheet h3{margin:0 0 3px;font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:9px}
+.sheet h3 svg{width:23px;height:23px;color:var(--ice)}
+.sheet .ssub{color:var(--muted);font-size:.88rem;margin:0 0 15px;font-weight:600}
+.sheet-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1.5px solid var(--line)}
+.sheet-item img{width:48px;height:58px;border-radius:11px;object-fit:cover;object-position:center 38%;border:1.5px solid var(--line2);flex:none}
+.sheet-item .si{flex:1;min-width:0}
+.sheet-item .si b{display:block;font-size:.93rem;line-height:1.3}
+.sheet-item .si span{color:var(--muted);font-size:.8rem;font-weight:600}
+.sheet-item .lt{font-weight:900;white-space:nowrap}
+.sheet .sum-lines{margin-top:15px}
+.sheet .btn{width:100%;margin-top:16px}
+.sheet .close-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line2);
+  background:var(--surface2);color:#fff;font-size:1.05rem;font-weight:900;display:grid;place-items:center}
+.recap{display:grid;gap:0}
+.recap>div{display:flex;gap:12px;padding:12px 0;border-bottom:1.5px solid var(--line);align-items:flex-start}
+.recap>div:last-child{border-bottom:0;padding-bottom:2px}
+.recap svg{width:21px;height:21px;color:var(--ice);flex:none;margin-top:2px}
+.recap b{display:block;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.recap span{font-weight:700;line-height:1.45;display:block;margin-top:2px}
+.proto{display:inline-flex;align-items:center;gap:8px;background:var(--ice-soft);border:1.5px solid var(--brand);
+  color:var(--ice);font-weight:900;border-radius:999px;padding:8px 15px;font-size:.9rem;margin-bottom:14px}
+.off-badge{background:var(--green);color:#06300f;font-weight:900;font-size:.68rem;border-radius:6px;padding:2px 6px;vertical-align:2px}
+.card .photo img.wide,.top-card .photo img.wide{object-fit:contain;background:#04334f}
+.pix-box{border:2px solid color-mix(in srgb,#32bcad 60%,var(--line));border-radius:18px;padding:18px;
+  background:linear-gradient(180deg,color-mix(in srgb,#32bcad 10%,var(--surface)),var(--surface))}
+.pix-top{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.pix-qr{width:132px;height:132px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;
+  padding:10px;position:relative;overflow:hidden}
+.pix-qr img,.pix-qr canvas{width:112px!important;height:112px!important}
+.pix-qr .qr-wait{text-align:center;color:#0b3b36;font-weight:800;font-size:.72rem;line-height:1.35}
+.pix-qr .qr-wait svg{width:44px;height:44px;color:#32bcad;margin-bottom:5px}
+.pix-qr.expired{opacity:.35;filter:grayscale(.7)}
+.pix-info{flex:1;min-width:190px}
+.pix-info .pl{color:var(--muted);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.pix-timer{display:flex;align-items:center;gap:11px;margin-top:11px;background:var(--surface2);
+  border:1.5px solid var(--line2);border-radius:14px;padding:10px 14px}
+.pix-timer .ring{width:46px;height:46px;flex:none;transform:rotate(-90deg)}
+.pix-timer .ring circle{fill:none;stroke-width:5}
+.pix-timer .ring .bgc{stroke:var(--surface3)}
+.pix-timer .ring .fgc{stroke:#32bcad;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.pix-timer.urgent .fgc{stroke:var(--danger)}
+.pix-timer .tt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.65rem;font-weight:900;line-height:1;letter-spacing:.04em}
+.pix-timer.urgent .tt{color:var(--danger)}
+.pix-timer small{color:var(--muted);font-weight:700;display:block;margin-top:3px;line-height:1.3}
+.pix-code{display:flex;gap:8px;margin-top:13px}
+.pix-code input{flex:1;min-width:0;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+.pix-code button{flex:none;border:1.5px solid #32bcad;background:color-mix(in srgb,#32bcad 18%,var(--surface));
+  color:#7fe8da;font-weight:900;border-radius:12px;padding:0 16px;min-height:48px}
+.pix-code button:disabled{opacity:.4;cursor:not-allowed}
+.pix-note{color:var(--muted);font-size:.86rem;line-height:1.5;margin:11px 0 0}
+.pix-note b{color:#fff}
+.pix-actions{display:grid;gap:9px;margin-top:15px}
+.btn.paid{background:linear-gradient(180deg,#2bd465,var(--green));color:#04300f;box-shadow:0 12px 28px rgba(34,197,94,.3)}
+.btn.renew{background:linear-gradient(180deg,#ffc61a,var(--accent));color:var(--accent-ink)}
+.pix-status{border-radius:13px;padding:13px 15px;font-weight:800;line-height:1.45;display:none}
+.pix-status.on{display:block}
+.pix-status.wait{background:color-mix(in srgb,var(--accent) 13%,var(--surface));border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));color:#ffe08a}
+.pix-status.ok{background:color-mix(in srgb,var(--green) 15%,var(--surface));border:1.5px solid var(--green);color:#7ee2a8}
+.pix-status.exp{background:rgba(255,122,102,.1);border:1.5px solid rgba(255,122,102,.55);color:var(--danger)}
+@media(max-width:480px){.pix-box{padding:14px}.pix-top{flex-wrap:nowrap;gap:12px}
+  .pix-qr{width:98px;height:98px;padding:7px}.pix-qr img,.pix-qr canvas{width:84px!important;height:84px!important}
+  .pix-info{min-width:0}.pix-total{font-size:1.4rem}
+  .pix-timer{padding:8px 10px;gap:8px}.pix-timer .ring{width:38px;height:38px}
+  .pix-timer .tt{font-size:1.28rem}.pix-timer small{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.status .st i{animation:none}.sheet{animation:none}.pix-timer .ring .fgc{transition:none}}
+
 </style>
 </head>
 <body>
@@ -389,7 +542,7 @@ pre.msg{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size
   border-top:1.5px solid var(--line2);box-shadow:0 -12px 32px rgba(0,0,0,.5);
   padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .bottombar .wrap{display:flex;align-items:center;gap:12px}
-.cart-ic{position:relative;width:50px;height:50px;border-radius:15px;flex:none;display:grid;place-items:center;
+.cart-ic{position:relative;padding:0;cursor:pointer;width:50px;height:50px;border-radius:15px;flex:none;display:grid;place-items:center;
   background:var(--surface3);border:1.5px solid var(--line2);color:var(--ice)}
 .cart-ic svg{width:25px;height:25px}
 .cart-ic .badge{position:absolute;top:-8px;right:-8px;background:var(--accent);color:var(--accent-ink);
@@ -406,7 +559,7 @@ pre.msg{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size
 .btn.next:disabled{opacity:.38;box-shadow:none;cursor:not-allowed}
 .btn.next svg{width:20px;height:20px}
 @media(max-width:560px){
-  .cart-ic{display:none}
+  .cart-ic{width:46px;height:46px;border-radius:14px}
   .bottombar .wrap{gap:9px}
   .totals .t1{font-size:.76rem}
   .totals .t2{font-size:1.24rem}
@@ -458,8 +611,27 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <span>Mistura congelada para saborizar bebidas</span>
     </div>
   </div>
+  <div class="store-card">
+    <div class="store-head">
+      <div class="store-ava" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 37 L18 13 L25.5 25 L30.5 16.5 L43 37 Z" fill="#fff"/><path d="M18 13 L22 19.5 L18 22.5 L14.6 19 Z" fill="#bdeaff"/></svg></div>
+      <div>
+        <h2>ALPHA<span>LAND</span></h2>
+        <div class="store-cat">Indústria de gelo saborizado · sachê grande 280ml</div>
+      </div>
+      <div class="status">
+        <span class="st" id="openStatus"><i></i><span id="openLabel">Aberto agora</span></span>
+        <small id="openHours">Seg a sáb · 8h às 22h</small>
+      </div>
+    </div>
+    <div class="info-strip">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>40–70 min</b><span>tempo de entrega</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg><b>R$ 10,00</b><span>taxa de entrega</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12zM6 7L5 3H2M9 20a1.6 1.6 0 1 0 0-.01M18 20a1.6 1.6 0 1 0 0-.01"/></svg><b>R$ 20,00</b><span>pedido mínimo</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><b>2 unidades</b><span>Mauá e Praia Grande</span></div>
+    </div>
+  </div>
   <div class="hero-text">
-    <h1>O <span class="am">big gelo</span> saborizado de <span class="hl">280ml</span></h1>
+    <h1>O <span class="am">big gelo</span> saborizado de <span class="hl">280ml</span> da Alphaland</h1>
     <p>Gela sem aguar o drink e realça o sabor da bebida. Escolha os sabores, informe o endereço e <strong>a Alphaland separa e entrega</strong> para você — pedido organizado, sem ficar de conversa.</p>
     <div class="chips">
       <span class="chip big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>GELO 280ML</span>
@@ -467,10 +639,9 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Praia Grande e região</span>
       <a class="chip" href="https://www.instagram.com/alphaland.ofc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>@alphaland.ofc</a>
     </div>
-    <div class="how">
-      <div><span class="hn">1</span><div><b>Escolha os gelos</b><span>Sabores, pacotes e caixas</span></div></div>
-      <div><span class="hn">2</span><div><b>Informe o endereço</b><span>Entrega da própria Alphaland</span></div></div>
-      <div><span class="hn">3</span><div><b>Envie pelo WhatsApp</b><span>A equipe separa e entrega</span></div></div>
+    <div class="promo-ticket">
+      <div class="off">-17%<small>NA CAIXA C/ 50</small></div>
+      <p>Na <b>caixa c/ 50</b> cada sachê grande de 280ml sai por <b>R$ 2,90</b> — você economiza <b>R$ 30,00</b> por caixa. Ideal para adega, bar, festa e revenda.</p>
     </div>
   </div>
 </div>
@@ -529,6 +700,45 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <div class="cats" id="cats"></div>
     </div>
     <div class="grid" id="grid"></div>
+
+    <div class="sec-head">
+      <h2>Nossas unidades</h2>
+      <span class="hint">entrega da própria Alphaland</span><span class="rule"></span>
+    </div>
+    <div class="units">
+      <div class="unit">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Unidade Mauá</h3>
+        <p>Entrega em <b>Mauá e ABC</b>, direto da unidade de Mauá para a sua casa, festa ou negócio.</p>
+        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Entrega <span>· 40–70 min · taxa R$ 10</span></div></div>
+      </div>
+      <div class="unit">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Unidade Praia Grande</h3>
+        <p>Entrega em <b>Praia Grande e região</b>, direto da unidade do litoral para a sua casa, festa ou negócio.</p>
+        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Entrega <span>· 40–70 min · taxa R$ 10</span></div></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Formas de pagamento</h2>
+      <span class="hint">pague como preferir</span><span class="rule"></span>
+    </div>
+    <div class="pay-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l6 6-6 12L6 9zM6 9h12"/></svg>Pix</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>Crédito na maquininha</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Débito na maquininha</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Dinheiro na entrega</span>
+    </div>
+
+    <div class="sec-head">
+      <h2>Perguntas frequentes</h2><span class="rule"></span>
+    </div>
+    <div class="faq">
+      <details><summary>Como funciona o pedido?</summary><p>Você escolhe os sabores e as quantidades aqui, informa o endereço e a forma de pagamento, e o pedido chega organizado no WhatsApp da Alphaland. A equipe separa os gelos e faz a entrega no seu endereço, sem ficar de conversa para montar o pedido.</p></details>
+      <details><summary>Qual é o pedido mínimo e a taxa de entrega?</summary><p>O pedido mínimo para entrega é de R$ 20,00 e a taxa de entrega é de R$ 10,00, tanto em Mauá e ABC quanto em Praia Grande e região. Na retirada na Alphaland não há taxa nem pedido mínimo.</p></details>
+      <details><summary>Em quanto tempo o pedido chega?</summary><p>O tempo estimado de entrega é de 40 a 70 minutos após a confirmação no WhatsApp, dentro do horário de atendimento: segunda a sábado das 8h às 22h e domingo das 8h às 20h.</p></details>
+      <details><summary>Vocês atendem adega, bar e revenda?</summary><p>Sim. Na caixa c/ 50 cada sachê de 280ml sai por R$ 2,90. Monte o pedido completo aqui, escolha “Adega, bar ou revenda” nos dados e receba tudo organizado, sem ficar de conversa.</p></details>
+      <details><summary>Como pago no Pix?</summary><p>Ao escolher Pix na etapa de pagamento, você tem 10 minutos no contador para fazer o pagamento no valor total. Depois toque em “Já fiz o Pix” — só então o pedido é finalizado e enviado, com o comprovante na conversa do WhatsApp para a Alphaland conferir. Se o tempo acabar, é só gerar um novo Pix, sem perder o pedido montado.</p></details>
+    </div>
 
     <div class="wholesale">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21V9l9-6 9 6v12M3 21h18M8 21v-7h8v7M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg>
@@ -589,7 +799,28 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
           <input id="name" type="text" placeholder="Seu nome" autocomplete="name">
         </label>
         <label class="f">Seu WhatsApp (com DDD) *
-          <input id="phone" type="tel" inputmode="tel" placeholder="Ex.: 11 99999-9999" autocomplete="tel">
+          <input id="phone" type="tel" inputmode="tel" placeholder="Ex.: (11) 99999-9999" autocomplete="tel">
+        </label>
+      </div>
+      <div style="margin-top:16px">
+        <span style="display:block;font-weight:800;font-size:.92rem;margin-bottom:8px">Pedido para</span>
+        <div class="seg" id="clientSeg">
+          <label class="on"><input type="radio" name="client" value="Casa / festa" checked><span>Casa / festa<small>para o seu drink e sua festa</small></span></label>
+          <label><input type="radio" name="client" value="Adega, bar ou revenda"><span>Adega, bar ou revenda<small>compra para o negócio</small></span></label>
+        </div>
+      </div>
+      <div class="fields" style="margin-top:16px">
+        <label class="f">Quando entregar?
+          <select id="when">
+            <option value="O quanto antes">O quanto antes (40–70 min)</option>
+            <option value="Hoje, no fim da tarde">Hoje, no fim da tarde</option>
+            <option value="Hoje à noite">Hoje à noite</option>
+            <option value="Amanhã de manhã">Amanhã de manhã</option>
+            <option value="Combinar no WhatsApp">Combinar no WhatsApp</option>
+          </select>
+        </label>
+        <label class="f">CEP <small>(opcional)</small>
+          <input id="cep" type="text" inputmode="numeric" placeholder="Ex.: 09300-000" autocomplete="postal-code">
         </label>
       </div>
     </div>
@@ -626,12 +857,48 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
         <label class="pay" data-pay="pix">
           <input type="radio" name="pay" value="pix">
           <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l6 6-6 12L6 9zM6 9h12"/></svg></span>
-          <span><b>Pix</b><span class="d">Pague pelo Pix e envie o comprovante no WhatsApp.</span></span>
+          <span><b>Pix</b><span class="d">Você tem 10 minutos para pagar e finalizar o pedido.</span></span>
         </label>
         <div class="pay-detail" id="detail-pix">
-          <div class="note">
-            Total no Pix: <span class="pix-total" id="pixTotal">R$ 0,00</span><br>
-            A chave Pix é <b>confirmada pela Alphaland no WhatsApp</b> ao receber o pedido. Faça o pagamento nesse valor e envie o comprovante na conversa.
+          <div class="pix-box">
+            <div class="pix-top">
+              <div class="pix-qr" id="pixQr" aria-label="QR Code do Pix">
+                <div class="qr-wait">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+                  <br>QR Code do Pix
+                </div>
+              </div>
+              <div class="pix-info">
+                <span class="pl">Total no Pix</span>
+                <div class="pix-total" id="pixTotal">R$ 0,00</div>
+                <div class="pix-timer" id="pixTimerBox">
+                  <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">
+                    <circle class="bgc" cx="23" cy="23" r="19"></circle>
+                    <circle class="fgc" id="pixRing" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <div>
+                    <span class="tt" id="pixClock">10:00</span>
+                    <small id="pixClockLabel">Você tem 10 minutos para fazer o Pix</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pix-code">
+              <input id="pixCode" type="text" readonly value="Código Pix copia e cola" aria-label="Código Pix copia e cola">
+              <button type="button" id="pixCopyBtn" disabled>Copiar código</button>
+            </div>
+            <p class="pix-note" id="pixNote">A chave Pix é <b>confirmada pela Alphaland no WhatsApp</b> — o QR Code e o código copia e cola aparecem aqui assim que a chave da empresa for configurada. Faça o pagamento no valor total e envie o comprovante na conversa.</p>
+            <div class="pix-actions">
+              <div class="pix-status wait on" id="pixStatus">Faça o Pix para finalizar o pedido — depois toque em “Já fiz o Pix”.</div>
+              <button type="button" class="btn paid" id="pixPaidBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                Já fiz o Pix
+              </button>
+              <button type="button" class="btn renew" id="pixRenewBtn" style="display:none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 3v6h-6"/></svg>
+                Gerar novo Pix (mais 10 minutos)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -668,6 +935,10 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
   <section class="step" id="step4">
     <h2>Confira e envie</h2>
     <p class="sub">Veja se está tudo certo. Ao enviar, o pedido chega organizado no WhatsApp da Alphaland, que separa os gelos e faz a entrega no seu endereço.</p>
+    <div class="panel">
+      <span class="proto" id="protoLabel">Pedido #AL-0000</span>
+      <div class="recap" id="recap4"></div>
+    </div>
     <div class="panel">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>Seu pedido</h3>
       <ul class="items-list" id="items4"></ul>
@@ -712,22 +983,42 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <span class="chip">Mauá e ABC</span>
       <span class="chip">Praia Grande e região</span>
     </div>
+    <b style="color:#fff">Unidade Mauá</b> — entrega em Mauá e ABC<br>
+    <b style="color:#fff">Unidade Praia Grande</b> — entrega em Praia Grande e região<br>
+    Atendimento: seg a sáb, 8h às 22h · domingo, 8h às 20h<br>
+    Entrega em 40–70 min · taxa R$ 10 · pedido mínimo R$ 20<br>
+    Pix · crédito e débito na maquininha · dinheiro na entrega<br>
     Instagram: <a href="https://www.instagram.com/alphaland.ofc" target="_blank" rel="noopener">@alphaland.ofc</a><br>
-    Valores e entrega a confirmar com a empresa.
+    <span style="font-size:.78rem;opacity:.75">Preços, taxa, horários e pedido mínimo a confirmar com a empresa.</span>
   </div>
 </footer>
+
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Minha sacola">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <button type="button" class="close-x" id="sheetClose" aria-label="Fechar sacola">✕</button>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12zM6 7L5 3H2M9 20a1.6 1.6 0 1 0 0-.01M18 20a1.6 1.6 0 1 0 0-.01"/></svg>Minha sacola</h3>
+    <p class="ssub" id="sheetSub">Confira os gelos do seu pedido</p>
+    <div id="sheetItems"></div>
+    <div class="sum-lines" id="sheetSum"></div>
+    <button type="button" class="btn next" id="sheetGo" style="display:flex">Continuar pedido</button>
+    <button type="button" class="btn copy" id="sheetKeep">Continuar escolhendo</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="bottombar">
   <div class="wrap">
-    <div class="cart-ic" id="cartIcon" aria-hidden="true">
+    <button type="button" class="cart-ic" id="cartIcon" aria-label="Ver minha sacola">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
       <span class="badge" id="cartBadge" style="display:none">0</span>
-    </div>
+    </button>
     <div class="totals">
       <div class="t1" id="barInfo">Nenhum item selecionado</div>
       <div class="t2" id="barTotal">R$ 0,00</div>
+      <div class="min-progress" id="minProgress"><i id="minProgressBar"></i></div>
     </div>
     <button class="btn back" id="backBtn" type="button" style="display:none">Voltar</button>
     <button class="btn next" id="nextBtn" type="button" disabled>
@@ -739,7 +1030,14 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
 
 <script>
 var WHATS_LINK = "https://wa.me/message/YA5TL3O3JXDIH1";
+var PIX_KEY = ""; /* chave Pix da Alphaland: preencher quando o dono passar (QR e copia e cola geram sozinhos) */
+var PIX_NAME = "ALPHALAND";
+var PIX_CITY = "MAUA";
 var DELIVERY_FEE = 10;
+var MIN_ORDER = 20;
+var PIX_SECONDS = 600;
+var pixLeft = PIX_SECONDS, pixTimer = null, pixStarted = false;
+var pixPaid = false, pixPaidAmount = 0, pixExpired = false;
 var UNIT_REF = 3.50;
 var TEST = new URLSearchParams(location.search).get("teste") === "1";
 if (TEST) document.body.classList.add("test");
@@ -834,7 +1132,7 @@ function renderTop(){
           '<button type="button" data-act="add" aria-label="Adicionar mais '+p.short+'">+</button>'+
         '</span>';
     card.innerHTML =
-      '<div class="photo"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
+      '<div class="photo"><img class="'+(p.id==="mista"?"wide":"")+'" src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
       '<span class="rank r'+(i+1)+'">#'+(i+1)+' MAIS PEDIDO</span></div>'+
       '<div class="body"><h3>'+p.short+' 280ml</h3><span class="from">sachê grande · 250g</span>'+
       '<div class="row"><span class="price">'+money(v.price)+'<small>unidade</small></span>'+control+'</div></div>';
@@ -884,7 +1182,8 @@ function variantSub(v){
   var per = v.price / v.units;
   var save = UNIT_REF * v.units - v.price;
   var s = "sai " + money(per) + " por sachê";
-  if (save > 0) s += ' · <span class="save">economize ' + money(save) + "</span>";
+  if (save > 0) s += ' · <span class="save">economize ' + money(save) + "</span> " +
+    '<span class="off-badge">-' + Math.round(save/(UNIT_REF*v.units)*100) + '%</span>';
   return s;
 }
 
@@ -913,7 +1212,7 @@ function renderGrid(){
         '<b>'+money(x.price)+'</b></button>';
     }).join("");
     card.innerHTML =
-      '<div class="photo"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"><span class="seal">'+p.seal+'</span>'+
+      '<div class="photo"><img class="'+(p.id==="mista"?"wide":"")+'" src="'+p.img+'" alt="'+p.alt+'" loading="lazy"><span class="seal">'+p.seal+'</span>'+
       '<span class="inbadge">'+pq+' no pedido</span></div>'+
       '<div class="body"><h3><span class="dot"></span>'+p.name+'</h3><p>'+p.desc+'</p>'+
       '<div class="variants">'+vars+'</div>'+
@@ -972,19 +1271,29 @@ function renderSum(el){ el.innerHTML = sumHTML(); }
 
 function refresh(){
   var n = itemCount();
+  var falta = MIN_ORDER - subtotal();
+  var belowMin = n > 0 && mode() === "entrega" && falta > 0;
   document.getElementById("barInfo").textContent =
-    n === 0 ? "Entrega R$ 10 (a confirmar)" :
+    n === 0 ? "40–70 min · mín. R$ 20" :
+    belowMin ? "Faltam " + money(falta) + " para o pedido mínimo" :
     n + (n === 1 ? " item" : " itens") +
     (mode() === "entrega" ? " · entrega" : " · retirada");
+  var mp = document.getElementById("minProgress");
+  mp.style.display = belowMin ? "block" : "none";
+  if (belowMin) document.getElementById("minProgressBar").style.width =
+    Math.min(100, subtotal()/MIN_ORDER*100) + "%";
   document.getElementById("barTotal").textContent = money(total());
   document.getElementById("pixTotal").textContent = money(total());
   var badge = document.getElementById("cartBadge");
   badge.style.display = n ? "grid" : "none";
   badge.textContent = n;
   var next = document.getElementById("nextBtn");
-  next.disabled = n === 0;
+  if (pixPaid && Math.abs(total() - pixPaidAmount) > 0.001) resetPix("O valor do pedido mudou — faça o Pix do novo total para finalizar.");
+  next.disabled = n === 0 || (mode() === "entrega" && subtotal() < MIN_ORDER) ||
+    (step === 3 && payValue() === "pix" && !pixPaid);
   document.getElementById("nextLabel").textContent =
-    step === 1 ? "Continuar" : step === 2 ? "Pagamento" : "Conferir";
+    step === 1 ? "Continuar" : step === 2 ? "Pagamento" :
+    (payValue() === "pix" && !pixPaid) ? "Faça o Pix" : "Conferir";
 }
 
 Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function(r){
@@ -1012,6 +1321,7 @@ Array.prototype.forEach.call(document.querySelectorAll('input[name="pay"]'), fun
       el.classList.toggle("on", el.getAttribute("data-pay") === r.value);
     });
     document.getElementById("detail-pix").classList.toggle("on", r.value === "pix");
+    if (r.value === "pix") startPixTimer();
     document.getElementById("detail-dinheiro").classList.toggle("on", r.value === "dinheiro");
     document.getElementById("err3").classList.remove("on");
     refresh();
@@ -1030,6 +1340,9 @@ function showErr(id, msg){
   if (msg) e.scrollIntoView({behavior:"smooth", block:"center"});
 }
 function validStep2(){
+  if (mode() === "entrega" && subtotal() < MIN_ORDER){
+    showErr("err2", "O pedido mínimo para entrega é de " + money(MIN_ORDER) + ". Adicione mais gelos ou escolha retirar na Alphaland."); return false;
+  }
   if (TEST){
     var tp = digits(val("testPhone"));
     if (tp.indexOf("55") === 0 && tp.length > 11) tp = tp.slice(2);
@@ -1061,6 +1374,12 @@ document.getElementById("nextBtn").onclick = function(){
   else if (step === 2){ if (validStep2()) showStep(3); }
   else if (step === 3){
     if (!payValue()){ showErr("err3", "Escolha uma forma de pagamento para continuar."); return; }
+    if (payValue() === "pix" && !pixPaid){
+      showErr("err3", pixExpired
+        ? "O tempo do Pix expirou. Toque em “Gerar novo Pix” e faça o pagamento para finalizar."
+        : "Faça o Pix e toque em “Já fiz o Pix” para finalizar o pedido.");
+      return;
+    }
     showStep(4);
   }
 };
@@ -1068,7 +1387,9 @@ document.getElementById("backBtn").onclick = function(){ if (step > 1) showStep(
 
 function payLabel(){
   var p = payValue();
-  if (p === "pix") return "Pix (chave confirmada pela Alphaland no WhatsApp — envio o comprovante)";
+  if (p === "pix") return pixPaid
+    ? "Pix realizado ✅ (envio o comprovante nesta conversa — é só conferir)"
+    : "Pix (aguardando pagamento)";
   if (p === "dinheiro"){
     var t = val("troco");
     return "Dinheiro na entrega" + (t ? " (troco para R$ " + t + ")" : " (sem troco)");
@@ -1077,10 +1398,13 @@ function payLabel(){
   if (p === "debito") return "Cartão de débito na maquininha (na entrega)";
   return "";
 }
+var PROTOCOL = "AL-" + String(new Date().getHours()).padStart(2,"0") +
+  String(new Date().getMinutes()).padStart(2,"0") + "-" +
+  Math.floor(100 + Math.random()*900);
 function buildMessage(){
   var L = [];
   if (TEST) L.push("🧪 PEDIDO TESTE — Alphaland", "");
-  L.push("🧊 *NOVO PEDIDO — ALPHALAND*", "");
+  L.push("🧊 *NOVO PEDIDO — ALPHALAND*  (#" + PROTOCOL + ")", "");
   L.push("*Itens:*");
   cartItems().forEach(function(i){
     L.push("• " + i.q + "x " + i.p.name + " (" + i.v.label + ") — " + money(i.total));
@@ -1090,12 +1414,13 @@ function buildMessage(){
   L.push(mode() === "entrega" ? "Entrega: " + money(fee()) : "Retirada na Alphaland: grátis");
   L.push("*Total: " + money(total()) + "*");
   L.push("");
-  L.push("*Cliente:* " + val("name"));
+  L.push("*Cliente:* " + val("name") + " (" + clientType() + ")");
   L.push("*WhatsApp:* " + val("phone"));
   if (mode() === "entrega"){
     L.push("*Entregar em:* " + val("street") + ", nº " + val("number") +
       (val("complement") ? " — " + val("complement") : ""));
-    L.push("*Cidade/Bairro:* " + val("district"));
+    L.push("*Cidade/Bairro:* " + val("district") + (val("cep") ? " · CEP " + val("cep") : ""));
+    L.push("*Quando entregar:* " + document.getElementById("when").value);
     L.push("*Área de entrega:* " + areaValue());
   } else {
     L.push("*Retirada:* vou retirar na Alphaland");
@@ -1114,6 +1439,19 @@ function renderFinal(){
       "<span class='lt'>" + money(i.total) + "</span></li>";
   }).join("");
   renderSum(document.getElementById("sum4"));
+  document.getElementById("protoLabel").textContent = "Pedido #" + PROTOCOL;
+  var icPin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  var icClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+  var icUser = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>';
+  var icPay = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>';
+  document.getElementById("recap4").innerHTML =
+    "<div>"+icUser+"<div><b>Cliente</b><span>"+val("name")+" · "+clientType()+"<br>"+val("phone")+"</span></div></div>" +
+    (mode()==="entrega"
+      ? "<div>"+icPin+"<div><b>Entregar em · "+areaValue()+"</b><span>"+val("street")+", nº "+val("number")+
+        (val("complement")?" — "+val("complement"):"")+"<br>"+val("district")+(val("cep")?" · CEP "+val("cep"):"")+"</span></div></div>" +
+        "<div>"+icClock+"<div><b>Quando</b><span>"+document.getElementById("when").value+" · tempo estimado 40–70 min</span></div></div>"
+      : "<div>"+icPin+"<div><b>Retirada</b><span>Retirar na Alphaland, pedido já separado</span></div></div>") +
+    "<div>"+icPay+"<div><b>Pagamento</b><span>"+payLabel()+"</span></div></div>";
   document.getElementById("msgPreview").textContent = buildMessage();
   document.getElementById("sendHint").innerHTML = TEST
     ? "<b>Modo teste:</b> o pedido abre no WhatsApp de teste já com a mensagem pronta — é só apertar enviar."
@@ -1146,6 +1484,11 @@ document.getElementById("copyBtn").onclick = function(){
 };
 
 document.getElementById("sendBtn").onclick = function(){
+  if (payValue() === "pix" && !pixPaid){
+    toast("Faça o Pix para finalizar o pedido");
+    showStep(3);
+    return;
+  }
   var msg = buildMessage();
   document.getElementById("sentNote").classList.add("on");
   if (TEST){
@@ -1158,9 +1501,208 @@ document.getElementById("sendBtn").onclick = function(){
   }
 };
 
+/* ---------- Pix com prazo de 10 minutos ---------- */
+function pixClockText(){
+  var m = Math.floor(pixLeft/60), sec = pixLeft % 60;
+  return String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+}
+function renderPix(){
+  document.getElementById("pixClock").textContent = pixClockText();
+  document.getElementById("pixRing").style.strokeDashoffset =
+    (119.4 * (1 - pixLeft/PIX_SECONDS)).toFixed(1);
+  document.getElementById("pixTimerBox").classList.toggle("urgent", !pixPaid && pixLeft <= 60);
+  document.getElementById("pixQr").classList.toggle("expired", pixExpired);
+  var st = document.getElementById("pixStatus");
+  st.className = "pix-status on " + (pixPaid ? "ok" : pixExpired ? "exp" : "wait");
+  st.textContent = pixPaid
+    ? "Pix confirmado ✅ — agora é só conferir e enviar o pedido. Envie o comprovante na conversa do WhatsApp."
+    : pixExpired
+      ? "O tempo do Pix expirou (10 minutos). Seu pedido continua montado — gere um novo Pix para pagar e finalizar."
+      : "Faça o Pix para finalizar o pedido — depois toque em “Já fiz o Pix”. Restam " + pixClockText() + ".";
+  document.getElementById("pixClockLabel").textContent = pixPaid
+    ? "Pagamento confirmado dentro do prazo"
+    : pixExpired ? "Tempo do Pix expirado"
+    : "Você tem 10 minutos para fazer o Pix";
+  document.getElementById("pixPaidBtn").style.display = (pixPaid || pixExpired) ? "none" : "";
+  document.getElementById("pixRenewBtn").style.display = pixExpired ? "" : "none";
+  renderPixCode();
+}
+function startPixTimer(){
+  if (pixPaid) { renderPix(); return; }
+  if (!pixStarted || pixExpired){
+    pixLeft = PIX_SECONDS; pixExpired = false; pixStarted = true;
+  }
+  clearInterval(pixTimer);
+  renderPix();
+  pixTimer = setInterval(function(){
+    if (pixPaid) { clearInterval(pixTimer); return; }
+    pixLeft--;
+    if (pixLeft <= 0){
+      pixLeft = 0; pixExpired = true;
+      clearInterval(pixTimer);
+      toast("O tempo do Pix expirou — gere um novo Pix");
+    }
+    renderPix(); refresh();
+  }, 1000);
+}
+function resetPix(msg){
+  pixPaid = false; pixPaidAmount = 0; pixExpired = false; pixStarted = false;
+  clearInterval(pixTimer); pixLeft = PIX_SECONDS;
+  if (payValue() === "pix"){ startPixTimer(); if (msg) toast(msg); }
+  else renderPix();
+}
+document.getElementById("pixPaidBtn").onclick = function(){
+  if (pixExpired) return;
+  pixPaid = true; pixPaidAmount = total();
+  clearInterval(pixTimer);
+  renderPix(); refresh();
+  toast("Pix confirmado! Pode conferir e enviar");
+};
+document.getElementById("pixRenewBtn").onclick = function(){
+  pixExpired = false; pixStarted = false; pixPaid = false;
+  startPixTimer(); refresh();
+  toast("Novo Pix gerado — você tem 10 minutos");
+};
+/* copia e cola (BR Code) — so gera com a chave real configurada */
+function emv(id, val){ return id + String(val.length).padStart(2,"0") + val; }
+function crc16(str){
+  var crc = 0xFFFF;
+  for (var i=0;i<str.length;i++){
+    crc ^= str.charCodeAt(i) << 8;
+    for (var j=0;j<8;j++) crc = (crc & 0x8000) ? ((crc<<1) ^ 0x1021) : (crc<<1);
+    crc &= 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,"0");
+}
+function pixPayload(){
+  if (!PIX_KEY) return "";
+  var mai = emv("00","br.gov.bcb.pix") + emv("01", PIX_KEY);
+  var body = emv("00","01") + emv("26", mai) + emv("52","0000") + emv("53","986") +
+    emv("54", total().toFixed(2)) + emv("58","BR") +
+    emv("59", PIX_NAME.slice(0,25)) + emv("60", PIX_CITY.slice(0,15)) +
+    emv("62", emv("05","***")) + "6304";
+  return body + crc16(body);
+}
+var lastPixPayload = "";
+function renderPixCode(){
+  var code = pixPayload();
+  var input = document.getElementById("pixCode");
+  var btn = document.getElementById("pixCopyBtn");
+  if (!code){
+    input.value = "Código Pix copia e cola (chave a configurar)";
+    btn.disabled = true;
+    return;
+  }
+  input.value = code;
+  btn.disabled = pixExpired;
+  if (code !== lastPixPayload && typeof QRCode !== "undefined"){
+    lastPixPayload = code;
+    var box = document.getElementById("pixQr");
+    box.innerHTML = "";
+    new QRCode(box, {text: code, width: 112, height: 112, correctLevel: QRCode.CorrectLevel.M});
+  }
+}
+document.getElementById("pixCopyBtn").onclick = function(){
+  var code = pixPayload();
+  if (!code) return;
+  var done = function(){ toast("Código Pix copiado"); };
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
+  else { fallbackCopy(code); done(); }
+};
+window.addEventListener("load", function(){ if (payValue() === "pix") renderPix(); });
+
+(function openStatus(){
+  try{
+    var now = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+    var h = now.getHours() + now.getMinutes()/60, day = now.getDay();
+    var close = day === 0 ? 20 : 22;
+    var open = h >= 8 && h < close;
+    var st = document.getElementById("openStatus");
+    document.getElementById("openLabel").textContent = open ? "Aberto agora" : "Pedidos pelo WhatsApp";
+    st.classList.toggle("closed", !open);
+    document.getElementById("openHours").textContent =
+      (day === 0 ? "Domingo · 8h às 20h" : "Seg a sáb · 8h às 22h") +
+      (open ? " · fecha às " + close + "h" : " · abre às 8h");
+  }catch(e){}
+})();
+
+/* mascara de telefone (11) 99999-9999 */
+function maskPhone(el){
+  el.addEventListener("input", function(){
+    var d = el.value.replace(/\D/g,"");
+    if (d.indexOf("55") === 0 && d.length > 11) d = d.slice(2);
+    d = d.slice(0,11);
+    if (d.length > 6) el.value = "("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(d.length-4);
+    else if (d.length > 2) el.value = "("+d.slice(0,2)+") "+d.slice(2);
+    else if (d.length) el.value = "("+d;
+  });
+}
+maskPhone(document.getElementById("phone"));
+var tpEl = document.getElementById("testPhone"); if (tpEl) maskPhone(tpEl);
+document.getElementById("cep").addEventListener("input", function(e){
+  var d = e.target.value.replace(/\D/g,"").slice(0,8);
+  e.target.value = d.length > 5 ? d.slice(0,5)+"-"+d.slice(5) : d;
+});
+Array.prototype.forEach.call(document.querySelectorAll('#clientSeg input'), function(r){
+  r.addEventListener("change", function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#clientSeg label'), function(l){
+      l.classList.toggle("on", l.querySelector("input").checked);
+    });
+  });
+});
+function clientType(){
+  var r = document.querySelector('input[name="client"]:checked');
+  return r ? r.value : "";
+}
+
+/* sacola (sheet) */
+function renderSheet(){
+  var items = cartItems();
+  document.getElementById("sheetSub").textContent = items.length
+    ? itemCount() + (itemCount()===1 ? " item" : " itens") + " · entrega em 40–70 min"
+    : "Sua sacola está vazia";
+  document.getElementById("sheetItems").innerHTML = items.length ? items.map(function(i){
+    return "<div class='sheet-item'><img src='"+i.p.img+"' alt=''>"+
+      "<span class='si'><b>"+i.p.name+"</b><span>"+i.v.label+" · "+money(i.v.price)+"</span></span>"+
+      "<span class='mini-stepper'><button type='button' class='minus' data-sheet-minus='"+i.p.id+"|"+i.v.id+"' aria-label='Diminuir'>−</button>"+
+      "<span class='qty'>"+i.q+"</span>"+
+      "<button type='button' data-sheet-plus='"+i.p.id+"|"+i.v.id+"' aria-label='Adicionar'>+</button></span>"+
+      "<span class='lt'>"+money(i.total)+"</span></div>";
+  }).join("") : "<p style='color:var(--muted);font-weight:600;padding:8px 0 4px'>Escolha um sabor no catálogo para começar o pedido.</p>";
+  document.getElementById("sheetSum").innerHTML = items.length ? sumHTML() : "";
+  var go = document.getElementById("sheetGo");
+  var falta = MIN_ORDER - subtotal();
+  go.disabled = !items.length || (mode()==="entrega" && falta > 0);
+  go.style.opacity = go.disabled ? ".45" : "1";
+  go.textContent = (mode()==="entrega" && falta > 0 && items.length)
+    ? "Faltam " + money(falta) + " para o pedido mínimo"
+    : "Continuar pedido · " + money(total());
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sheet-plus]"), function(b){
+    b.onclick = function(){ var k=b.getAttribute("data-sheet-plus"); cart[k]=(cart[k]||0)+1; renderAll(); renderSheet(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sheet-minus]"), function(b){
+    b.onclick = function(){ var k=b.getAttribute("data-sheet-minus"); cart[k]=Math.max(0,(cart[k]||0)-1); renderAll(); renderSheet(); };
+  });
+}
+function openSheet(){ renderSheet(); document.getElementById("sheetWrap").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeSheet(){ document.getElementById("sheetWrap").classList.remove("on"); document.body.style.overflow=""; }
+document.getElementById("cartIcon").onclick = openSheet;
+document.getElementById("sheetBg").onclick = closeSheet;
+document.getElementById("sheetClose").onclick = closeSheet;
+document.getElementById("sheetKeep").onclick = closeSheet;
+document.getElementById("sheetGo").onclick = function(){
+  if (this.disabled) return;
+  closeSheet();
+  if (step === 1) showStep(2);
+  else document.getElementById("nextBtn").click();
+};
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
 renderAll();
 showStep(1, false);
 window.scrollTo(0, 0);
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
