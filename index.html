@@ -436,7 +436,23 @@ h2{font-size:1.52rem;margin:18px 0 4px;font-weight:900;letter-spacing:.002em}
   .pix-info{min-width:0}.pix-total{font-size:1.4rem}
   .pix-timer{padding:8px 10px;gap:8px}.pix-timer .ring{width:38px;height:38px}
   .pix-timer .tt{font-size:1.28rem}.pix-timer small{font-size:.72rem}}
-@media(prefers-reduced-motion:reduce){.status .st i{animation:none}.sheet{animation:none}.pix-timer .ring .fgc{transition:none}}
+.confirm-banner{display:none;position:relative;overflow:hidden;border-radius:22px;padding:24px 22px;margin:14px 0 16px;
+  background:linear-gradient(120deg,#0b6b3a,#128c4b 55%,#22c55e);border:1.5px solid #2bd465;
+  box-shadow:0 18px 38px rgba(34,197,94,.28);color:#fff}
+.confirm-banner.on{display:flex;gap:16px;align-items:flex-start;animation:confirmPop .45s cubic-bezier(.22,1,.36,1)}
+.confirm-banner::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.18);right:-70px;top:-110px;pointer-events:none}
+.confirm-check{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:#fff;color:#128c4b;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.confirm-check svg{width:32px;height:32px}
+.confirm-banner h3{margin:2px 0 5px;font-family:"Archivo Black","Archivo",sans-serif;font-size:1.45rem;line-height:1.12;position:relative;z-index:1}
+.confirm-banner p{margin:0;line-height:1.55;color:#dcffe9;position:relative;z-index:1}
+.confirm-banner p b{color:#fff}
+.confirm-banner .cproto{display:inline-flex;margin-top:11px;background:rgba(2,24,43,.35);
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 13px;font-weight:900;font-size:.85rem;position:relative;z-index:1}
+@keyframes confirmPop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:560px){.confirm-banner{padding:19px 16px}.confirm-check{width:48px;height:48px}.confirm-check svg{width:26px;height:26px}.confirm-banner h3{font-size:1.22rem}}
+@media(prefers-reduced-motion:reduce){.status .st i{animation:none}.sheet{animation:none}.pix-timer .ring .fgc{transition:none}.confirm-banner.on{animation:none}}
 
 </style>
 </head>
@@ -737,7 +753,7 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <details><summary>Qual é o pedido mínimo e a taxa de entrega?</summary><p>O pedido mínimo para entrega é de R$ 20,00 e a taxa de entrega é de R$ 10,00, tanto em Mauá e ABC quanto em Praia Grande e região. Na retirada na Alphaland não há taxa nem pedido mínimo.</p></details>
       <details><summary>Em quanto tempo o pedido chega?</summary><p>O tempo estimado de entrega é de 40 a 70 minutos após a confirmação no WhatsApp, dentro do horário de atendimento: segunda a sábado das 8h às 22h e domingo das 8h às 20h.</p></details>
       <details><summary>Vocês atendem adega, bar e revenda?</summary><p>Sim. Na caixa c/ 50 cada sachê de 280ml sai por R$ 2,90. Monte o pedido completo aqui, escolha “Adega, bar ou revenda” nos dados e receba tudo organizado, sem ficar de conversa.</p></details>
-      <details><summary>Como pago no Pix?</summary><p>Ao escolher Pix na etapa de pagamento, você tem 10 minutos no contador para fazer o pagamento no valor total. Depois toque em “Já fiz o Pix” — só então o pedido é finalizado e enviado, com o comprovante na conversa do WhatsApp para a Alphaland conferir. Se o tempo acabar, é só gerar um novo Pix, sem perder o pedido montado.</p></details>
+      <details><summary>Como pago no Pix?</summary><p>Ao escolher Pix na etapa de pagamento, você tem 10 minutos no contador para fazer o pagamento no valor total. Assim que pagar, toque em “Já fiz o Pix” — o pedido finaliza automaticamente na hora e o WhatsApp abre com tudo organizado, para você enviar o comprovante na conversa e a Alphaland conferir. Se o tempo acabar, é só gerar um novo Pix, sem perder o pedido montado.</p></details>
     </div>
 
     <div class="wholesale">
@@ -857,7 +873,7 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
         <label class="pay" data-pay="pix">
           <input type="radio" name="pay" value="pix">
           <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l6 6-6 12L6 9zM6 9h12"/></svg></span>
-          <span><b>Pix</b><span class="d">Você tem 10 minutos para pagar e finalizar o pedido.</span></span>
+          <span><b>Pix</b><span class="d">Você tem 10 minutos para pagar — assim que fizer o Pix, o pedido finaliza automaticamente.</span></span>
         </label>
         <div class="pay-detail" id="detail-pix">
           <div class="pix-box">
@@ -887,12 +903,12 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
               <input id="pixCode" type="text" readonly value="Código Pix copia e cola" aria-label="Código Pix copia e cola">
               <button type="button" id="pixCopyBtn" disabled>Copiar código</button>
             </div>
-            <p class="pix-note" id="pixNote">A chave Pix é <b>confirmada pela Alphaland no WhatsApp</b> — o QR Code e o código copia e cola aparecem aqui assim que a chave da empresa for configurada. Faça o pagamento no valor total e envie o comprovante na conversa.</p>
+            <p class="pix-note" id="pixNote">A chave Pix é <b>confirmada pela Alphaland no WhatsApp</b> — o QR Code e o código copia e cola aparecem aqui assim que a chave da empresa for configurada. Faça o pagamento no valor total e toque em <b>“Já fiz o Pix”</b>: o pedido finaliza automaticamente e o WhatsApp abre com tudo organizado para você enviar o comprovante.</p>
             <div class="pix-actions">
-              <div class="pix-status wait on" id="pixStatus">Faça o Pix para finalizar o pedido — depois toque em “Já fiz o Pix”.</div>
+              <div class="pix-status wait on" id="pixStatus">Faça o Pix e toque em “Já fiz o Pix” — o pedido finaliza automático na hora.</div>
               <button type="button" class="btn paid" id="pixPaidBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg>
-                Já fiz o Pix
+                Já fiz o Pix — finalizar pedido
               </button>
               <button type="button" class="btn renew" id="pixRenewBtn" style="display:none">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 3v6h-6"/></svg>
@@ -933,8 +949,18 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
   </section>
 
   <section class="step" id="step4">
-    <h2>Confira e envie</h2>
-    <p class="sub">Veja se está tudo certo. Ao enviar, o pedido chega organizado no WhatsApp da Alphaland, que separa os gelos e faz a entrega no seu endereço.</p>
+    <h2 id="step4Title">Confira e envie</h2>
+    <p class="sub" id="step4Sub">Veja se está tudo certo. Ao enviar, o pedido chega organizado no WhatsApp da Alphaland, que separa os gelos e faz a entrega no seu endereço.</p>
+    <div class="confirm-banner" id="confirmBanner" role="status">
+      <span class="confirm-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </span>
+      <div>
+        <h3>Pedido confirmado!</h3>
+        <p><b>Pagamento: Pix realizado ✅</b> — seu pedido foi finalizado automaticamente e o WhatsApp já está abrindo com a mensagem pronta. Envie o comprovante na conversa para a Alphaland conferir, separar os gelos e entregar.</p>
+        <span class="cproto" id="confirmProto">Pedido #AL-0000</span>
+      </div>
+    </div>
     <div class="panel">
       <span class="proto" id="protoLabel">Pedido #AL-0000</span>
       <div class="recap" id="recap4"></div>
@@ -957,7 +983,7 @@ footer .fchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin
       <div class="final-actions">
         <button class="btn whats" id="sendBtn" type="button">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-          Enviar pedido pelo WhatsApp
+          <span id="sendLabel">Enviar pedido pelo WhatsApp</span>
         </button>
         <button class="btn copy" id="copyBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1037,7 +1063,7 @@ var DELIVERY_FEE = 10;
 var MIN_ORDER = 20;
 var PIX_SECONDS = 600;
 var pixLeft = PIX_SECONDS, pixTimer = null, pixStarted = false;
-var pixPaid = false, pixPaidAmount = 0, pixExpired = false;
+var pixPaid = false, pixPaidAmount = 0, pixExpired = false, pixFinalized = false;
 var UNIT_REF = 3.50;
 var TEST = new URLSearchParams(location.search).get("teste") === "1";
 if (TEST) document.body.classList.add("test");
@@ -1293,7 +1319,8 @@ function refresh(){
     (step === 3 && payValue() === "pix" && !pixPaid);
   document.getElementById("nextLabel").textContent =
     step === 1 ? "Continuar" : step === 2 ? "Pagamento" :
-    (payValue() === "pix" && !pixPaid) ? "Faça o Pix" : "Conferir";
+    (payValue() === "pix" && !pixPaid) ? "Faça o Pix" :
+    (payValue() === "pix" && pixPaid) ? "Pedido confirmado" : "Conferir";
 }
 
 Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function(r){
@@ -1431,6 +1458,15 @@ function buildMessage(){
 }
 
 function renderFinal(){
+  var pixConfirmed = payValue() === "pix" && pixPaid;
+  document.getElementById("confirmBanner").classList.toggle("on", pixConfirmed);
+  document.getElementById("confirmProto").textContent = "Pedido #" + PROTOCOL + " · " + money(total());
+  document.getElementById("step4Title").textContent = pixConfirmed ? "Pedido confirmado!" : "Confira e envie";
+  document.getElementById("step4Sub").textContent = pixConfirmed
+    ? "Pix realizado ✅ e pedido finalizado automaticamente. Confira abaixo o resumo e a mensagem que vai para o WhatsApp da Alphaland."
+    : "Veja se está tudo certo. Ao enviar, o pedido chega organizado no WhatsApp da Alphaland, que separa os gelos e faz a entrega no seu endereço.";
+  document.getElementById("sendLabel").textContent = pixConfirmed
+    ? "Abrir o WhatsApp novamente" : "Enviar pedido pelo WhatsApp";
   var ul = document.getElementById("items4");
   ul.innerHTML = cartItems().map(function(i){
     return "<li><img src='" + i.p.img + "' alt=''>" +
@@ -1453,9 +1489,17 @@ function renderFinal(){
       : "<div>"+icPin+"<div><b>Retirada</b><span>Retirar na Alphaland, pedido já separado</span></div></div>") +
     "<div>"+icPay+"<div><b>Pagamento</b><span>"+payLabel()+"</span></div></div>";
   document.getElementById("msgPreview").textContent = buildMessage();
-  document.getElementById("sendHint").innerHTML = TEST
+  document.getElementById("sendHint").innerHTML = pixConfirmed
+    ? (TEST
+      ? "<b>Modo teste:</b> o pedido já abriu no WhatsApp de teste com a mensagem pronta e “Pagamento: Pix realizado ✅” — é só apertar enviar. Se não abriu, toque em “Abrir o WhatsApp novamente”."
+      : "O WhatsApp da Alphaland já abriu e a mensagem do pedido foi <b>copiada</b>: é só <b>colar, enviar e mandar o comprovante do Pix</b> na conversa. Se não abriu, toque em “Abrir o WhatsApp novamente”.")
+    : TEST
     ? "<b>Modo teste:</b> o pedido abre no WhatsApp de teste já com a mensagem pronta — é só apertar enviar."
     : "Ao tocar em enviar, a mensagem do pedido é <b>copiada</b> e o WhatsApp da Alphaland abre: é só <b>colar e enviar</b> na conversa. A equipe separa os gelos e faz a entrega no seu endereço.";
+  var sn = document.getElementById("sentNote");
+  sn.innerHTML = pixConfirmed
+    ? "<b>Pedido finalizado ✅</b><br>Assim que a mensagem e o comprovante chegarem no WhatsApp, a Alphaland confere o Pix, separa os seus gelos e faz a entrega no endereço informado."
+    : "<b>Pedido pronto para envio</b><br>Assim que a mensagem chegar no WhatsApp, a Alphaland separa os seus gelos e faz a entrega no endereço informado. Qualquer dúvida, é só chamar na conversa.";
 }
 
 function copyMessage(){
@@ -1483,12 +1527,7 @@ document.getElementById("copyBtn").onclick = function(){
   });
 };
 
-document.getElementById("sendBtn").onclick = function(){
-  if (payValue() === "pix" && !pixPaid){
-    toast("Faça o Pix para finalizar o pedido");
-    showStep(3);
-    return;
-  }
+function sendWhatsApp(){
   var msg = buildMessage();
   document.getElementById("sentNote").classList.add("on");
   if (TEST){
@@ -1499,6 +1538,14 @@ document.getElementById("sendBtn").onclick = function(){
     copyMessage();
     window.open(WHATS_LINK, "_blank");
   }
+}
+document.getElementById("sendBtn").onclick = function(){
+  if (payValue() === "pix" && !pixPaid){
+    toast("Faça o Pix para finalizar o pedido");
+    showStep(3);
+    return;
+  }
+  sendWhatsApp();
 };
 
 /* ---------- Pix com prazo de 10 minutos ---------- */
@@ -1515,10 +1562,10 @@ function renderPix(){
   var st = document.getElementById("pixStatus");
   st.className = "pix-status on " + (pixPaid ? "ok" : pixExpired ? "exp" : "wait");
   st.textContent = pixPaid
-    ? "Pix confirmado ✅ — agora é só conferir e enviar o pedido. Envie o comprovante na conversa do WhatsApp."
+    ? "Pix realizado ✅ — pedido finalizado automaticamente. Envie o comprovante na conversa do WhatsApp."
     : pixExpired
       ? "O tempo do Pix expirou (10 minutos). Seu pedido continua montado — gere um novo Pix para pagar e finalizar."
-      : "Faça o Pix para finalizar o pedido — depois toque em “Já fiz o Pix”. Restam " + pixClockText() + ".";
+      : "Faça o Pix e toque em “Já fiz o Pix” — o pedido finaliza automático na hora. Restam " + pixClockText() + ".";
   document.getElementById("pixClockLabel").textContent = pixPaid
     ? "Pagamento confirmado dentro do prazo"
     : pixExpired ? "Tempo do Pix expirado"
@@ -1546,20 +1593,37 @@ function startPixTimer(){
   }, 1000);
 }
 function resetPix(msg){
-  pixPaid = false; pixPaidAmount = 0; pixExpired = false; pixStarted = false;
+  pixPaid = false; pixPaidAmount = 0; pixExpired = false; pixStarted = false; pixFinalized = false;
   clearInterval(pixTimer); pixLeft = PIX_SECONDS;
   if (payValue() === "pix"){ startPixTimer(); if (msg) toast(msg); }
   else renderPix();
 }
 document.getElementById("pixPaidBtn").onclick = function(){
   if (pixExpired) return;
+  if (itemCount() === 0){ toast("Escolha os gelos para finalizar o pedido"); showStep(1); return; }
+  if (mode() === "entrega" && subtotal() < MIN_ORDER){
+    toast("Faltam " + money(MIN_ORDER - subtotal()) + " para o pedido mínimo"); return;
+  }
+  if (TEST){
+    var tp = digits(val("testPhone"));
+    if (tp.indexOf("55") === 0 && tp.length > 11) tp = tp.slice(2);
+    if (tp.length < 10 || tp.length > 11){
+      toast("Digite o WhatsApp de teste para receber o pedido"); showStep(2); return;
+    }
+  }
+  /* Pix feito: finaliza o pedido AUTOMATICO na hora, sem etapa extra */
   pixPaid = true; pixPaidAmount = total();
   clearInterval(pixTimer);
   renderPix(); refresh();
-  toast("Pix confirmado! Pode conferir e enviar");
+  showStep(4);
+  if (!pixFinalized){
+    pixFinalized = true;
+    sendWhatsApp();
+  }
+  toast("Pix realizado ✅ Pedido finalizado!");
 };
 document.getElementById("pixRenewBtn").onclick = function(){
-  pixExpired = false; pixStarted = false; pixPaid = false;
+  pixExpired = false; pixStarted = false; pixPaid = false; pixFinalized = false;
   startPixTimer(); refresh();
   toast("Novo Pix gerado — você tem 10 minutos");
 };
