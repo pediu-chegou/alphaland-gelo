@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Alphaland — Pedidos de Gelo Saborizado 280ml</title>
-<meta name="description" content="Peça o gelo saborizado Alphaland de 280ml: escolha os sabores, informe o endereço e o pedido chega organizado no WhatsApp. A gente separa e entrega em Mauá-SP e Praia Grande-SP.">
+<meta name="description" content="Peça o gelo saborizado Alphaland de 280ml: escolha os sabores, informe o endereço e o pedido chega organizado no WhatsApp. A gente separa e entrega em Mauá e ABC e em Praia Grande e região.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
@@ -260,8 +260,8 @@ footer a{color:var(--ice);font-weight:800}
     <p>O <strong>big gelo</strong> que gela sem aguar o drink. Escolha os sabores e <strong>a gente separa e entrega</strong> no seu endereço.</p>
     <div class="chips">
       <span class="chip big">🧊 GELO 280ML</span>
-      <span class="chip">📍 Mauá-SP</span>
-      <span class="chip">📍 Praia Grande-SP</span>
+      <span class="chip">📍 Mauá e ABC</span>
+      <span class="chip">📍 Praia Grande e região</span>
       <a class="chip" href="https://www.instagram.com/alphaland.ofc" target="_blank" rel="noopener" style="text-decoration:none">📷 @alphaland.ofc</a>
     </div>
     <p class="how"><span><b>1.</b> Escolha os gelos</span><span class="sep">→</span><span><b>2.</b> Endereço</span><span class="sep">→</span><span><b>3.</b> WhatsApp</span></p>
@@ -308,7 +308,7 @@ footer a{color:var(--ice);font-weight:800}
 
   <section class="step" id="step2">
     <h2>Dados e entrega</h2>
-    <p class="sub">A Alphaland separa o seu pedido e faz a entrega no endereço informado.</p>
+    <p class="sub">A Alphaland separa o seu pedido e faz a entrega no endereço informado — em <b>Mauá e ABC</b> e em <b>Praia Grande e região</b>.</p>
 
     <div class="test-box">
       <h3 style="margin:0 0 6px">🧪 WhatsApp de teste</h3>
@@ -355,14 +355,14 @@ footer a{color:var(--ice);font-weight:800}
         <label class="f">Número da casa *
           <input id="number" type="text" inputmode="numeric" placeholder="Ex.: 123">
         </label>
-        <label class="f">Bairro *
-          <input id="district" type="text" placeholder="Seu bairro">
+        <label class="f">Cidade / Bairro *
+          <input id="district" type="text" placeholder="Ex.: Santo André — Centro">
         </label>
-        <label class="f">Cidade *
+        <label class="f">Área de entrega *
           <select id="city">
             <option value="">Selecione…</option>
-            <option value="Mauá-SP">Mauá-SP</option>
-            <option value="Praia Grande-SP">Praia Grande-SP</option>
+            <option value="Mauá e ABC">Mauá e ABC</option>
+            <option value="Praia Grande e região">Praia Grande e região</option>
           </select>
         </label>
         <label class="f">Complemento <small>(opcional)</small>
@@ -445,7 +445,7 @@ footer a{color:var(--ice);font-weight:800}
 </main>
 
 <footer>
-  <b>ALPHALAND</b> · Gelo saborizado 280ml — sachê grande · Mauá-SP e Praia Grande-SP<br>
+  <b>ALPHALAND</b> · Gelo saborizado 280ml — sachê grande · Mauá e ABC · Praia Grande e região<br>
   Instagram: <a href="https://www.instagram.com/alphaland.ofc" target="_blank" rel="noopener">@alphaland.ofc</a> · Escolha procedência!<br>
   Valores e entrega a confirmar com a empresa.
 </footer>
@@ -701,8 +701,8 @@ function validStep2(){
   if (mode() === "entrega"){
     if (!val("street")){ showErr("err2", "Informe a rua da entrega."); return false; }
     if (!val("number")){ showErr("err2", "Informe o número da casa para a entrega."); return false; }
-    if (!val("district")){ showErr("err2", "Informe o bairro da entrega."); return false; }
-    if (!val("city")){ showErr("err2", "Selecione a cidade: Mauá-SP ou Praia Grande-SP."); return false; }
+    if (!val("district")){ showErr("err2", "Informe sua cidade e bairro para a entrega."); return false; }
+    if (!val("city")){ showErr("err2", "Selecione a área de entrega: Mauá e ABC ou Praia Grande e região."); return false; }
   }
   showErr("err2", "");
   return true;
@@ -748,7 +748,8 @@ function buildMessage(){
   if (mode() === "entrega"){
     L.push("*Entregar em:* " + val("street") + ", nº " + val("number") +
       (val("complement") ? " — " + val("complement") : ""));
-    L.push("*Bairro:* " + val("district") + " · " + val("city"));
+    L.push("*Cidade/Bairro:* " + val("district"));
+    L.push("*Área de entrega:* " + val("city"));
   } else {
     L.push("*Retirada:* vou retirar na Alphaland");
   }
