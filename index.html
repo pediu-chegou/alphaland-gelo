@@ -396,7 +396,7 @@ h2{font-size:1.52rem;margin:18px 0 4px;font-weight:900;letter-spacing:.002em}
 .status .st.closed i{background:var(--accent);animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .status small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;margin-top:5px}
-.info-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;
+.info-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;
   border-top:1.5px solid var(--line);padding-top:13px}
 .info-strip>div{text-align:center;min-width:0}
 .info-strip svg{width:19px;height:19px;color:var(--ice);margin-bottom:3px}
@@ -866,7 +866,6 @@ body.owner{padding-bottom:26px}
       </div>
     </div>
     <div class="info-strip">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>40–70 min</b><span>tempo de entrega</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg><b id="infoFee">R$ 10,00</b><span>taxa de entrega</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12zM6 7L5 3H2M9 20a1.6 1.6 0 1 0 0-.01M18 20a1.6 1.6 0 1 0 0-.01"/></svg><b id="infoMin">R$ 20,00</b><span>pedido mínimo</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><b>2 unidades</b><span>Mauá e Praia Grande</span></div>
@@ -954,12 +953,12 @@ body.owner{padding-bottom:26px}
       <div class="unit">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Unidade Mauá</h3>
         <p>Entrega em <b>Mauá e ABC</b>, direto da unidade de Mauá para a sua casa, festa ou negócio.</p>
-        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Entrega <span>· 40–70 min · taxa <span class="js-fee">R$ 10,00</span></span></div></div>
+        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Taxa de entrega <span>· <span class="js-fee">R$ 10,00</span></span></div></div>
       </div>
       <div class="unit">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Unidade Praia Grande</h3>
         <p>Entrega em <b>Praia Grande e região</b>, direto da unidade do litoral para a sua casa, festa ou negócio.</p>
-        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Entrega <span>· 40–70 min · taxa <span class="js-fee">R$ 10,00</span></span></div></div>
+        <div class="uh"><div>Seg a sáb <span>· 8h às 22h</span></div><div>Domingo <span>· 8h às 20h</span></div><div>Taxa de entrega <span>· <span class="js-fee">R$ 10,00</span></span></div></div>
       </div>
     </div>
 
@@ -980,7 +979,6 @@ body.owner{padding-bottom:26px}
     <div class="faq">
       <details><summary>Como funciona o pedido?</summary><p>Você escolhe os sabores e as quantidades aqui, informa o endereço e a forma de pagamento, e o pedido chega organizado no WhatsApp da Alphaland. A equipe separa os gelos e faz a entrega no seu endereço, sem ficar de conversa para montar o pedido.</p></details>
       <details><summary>Qual é o pedido mínimo e a taxa de entrega?</summary><p>O pedido mínimo para entrega é de <span class="js-min">R$ 20,00</span> e a taxa de entrega é de <span class="js-fee">R$ 10,00</span>, tanto em Mauá e ABC quanto em Praia Grande e região. Na retirada na Alphaland não há taxa nem pedido mínimo.</p></details>
-      <details><summary>Em quanto tempo o pedido chega?</summary><p>O tempo estimado de entrega é de 40 a 70 minutos após a confirmação no WhatsApp, dentro do horário de atendimento: segunda a sábado das 8h às 22h e domingo das 8h às 20h.</p></details>
       <details><summary>Vocês atendem adega, bar e revenda?</summary><p>Sim. Na caixa c/ 50 cada sachê de 280ml sai por <span class="js-box-price">R$ 2,90</span>. Monte o pedido completo aqui e receba tudo organizado, sem ficar de conversa.</p></details>
       <details><summary>Como pago no Pix?</summary><p>Ao escolher Pix na etapa de pagamento, você tem 10 minutos no contador para fazer o pagamento no valor total. Assim que pagar, toque em “Já fiz o Pix — finalizar pedido” e envie o comprovante no WhatsApp: esse toque é a sua confirmação manual, sem conferência bancária automática, e a Alphaland confere o pagamento antes de separar e entregar. Se o tempo acabar, é só gerar um novo Pix, sem perder o pedido montado.</p></details>
     </div>
@@ -1328,7 +1326,7 @@ body.owner{padding-bottom:26px}
     <b style="color:#fff">Unidade Mauá</b> — entrega em Mauá e ABC<br>
     <b style="color:#fff">Unidade Praia Grande</b> — entrega em Praia Grande e região<br>
     Atendimento: seg a sáb, 8h às 22h · domingo, 8h às 20h<br>
-    Entrega em 40–70 min · taxa <span class="js-fee">R$ 10,00</span> · pedido mínimo <span class="js-min">R$ 20,00</span><br>
+    Taxa de entrega <span class="js-fee">R$ 10,00</span> · pedido mínimo <span class="js-min">R$ 20,00</span><br>
     Pix · crédito e débito na maquininha · dinheiro na entrega<br>
     Instagram: <a href="https://www.instagram.com/alphaland.ofc" target="_blank" rel="noopener">@alphaland.ofc</a><br>
     <span style="font-size:.78rem;opacity:.75">Preços, taxa, horários e pedido mínimo a confirmar com a empresa.</span><br><a href="?painel=1" style="font-size:.82rem;opacity:.85">Área da empresa</a>
@@ -1807,7 +1805,7 @@ function refresh(){
   var belowMin = n > 0 && mode() === "entrega" && falta > 0;
   document.getElementById("barInfo").textContent =
     !ORDERS_ACTIVE ? "Pedidos pausados no momento" :
-    n === 0 ? "40–70 min · mín. " + money(MIN_ORDER) :
+    n === 0 ? "Pedido mínimo " + money(MIN_ORDER) :
     belowMin ? "Faltam " + money(falta) + " para o pedido mínimo" :
     n + (n === 1 ? " item" : " itens") +
     (mode() === "entrega" ? " · entrega" : " · retirada");
@@ -2323,7 +2321,7 @@ function renderSheet(){
 function renderSheetInner(){
   var items = cartItems();
   document.getElementById("sheetSub").textContent = items.length
-    ? itemCount() + (itemCount()===1 ? " item" : " itens") + " · entrega em 40–70 min"
+    ? itemCount() + (itemCount()===1 ? " item" : " itens")
     : "Sua sacola está vazia";
   document.getElementById("sheetItems").innerHTML = items.length ? items.map(function(i){
     return "<div class='sheet-item'>"+thumbHTML(i.p)+
